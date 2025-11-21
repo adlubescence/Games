@@ -265,6 +265,34 @@ func action_weapon_toggle():
 		initiate_change_weapon(weapon_index)
 		
 		Audio.play("sounds/weapon_change.ogg")
+	
+	if Input.is_action_just_pressed("weapon_1"):
+		
+		weapon_index = 0
+		initiate_change_weapon(weapon_index)
+		
+		Audio.play("sounds/weapon_change.ogg")
+		
+	if Input.is_action_just_pressed("weapon_2"):
+		
+		weapon_index = 1
+		initiate_change_weapon(weapon_index)
+		
+		Audio.play("sounds/weapon_change.ogg")
+		
+	if Input.is_action_just_pressed("weapon_3"):
+		
+		weapon_index = 2
+		initiate_change_weapon(weapon_index)
+		
+		Audio.play("sounds/weapon_change.ogg")
+		
+	if Input.is_action_just_pressed("weapon_4"):
+		
+		weapon_index = 0
+		initiate_change_weapon(weapon_index)
+		
+		Audio.play("sounds/weapon_change.ogg")
 
 # Initiates the weapon changing animation (tween)
 

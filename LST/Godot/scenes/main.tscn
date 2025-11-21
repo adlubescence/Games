@@ -1,5 +1,6 @@
-[gd_scene load_steps=17 format=3 uid="uid://dxvvlck8lej3f"]
+[gd_scene load_steps=18 format=3 uid="uid://dxvvlck8lej3f"]
 
+[ext_resource type="Script" uid="uid://cfudpt0tqxu8n" path="res://scenes/main.gd" id="1_jbj1t"]
 [ext_resource type="Environment" uid="uid://jvmpkdwaeaq" path="res://scenes/main-environment.tres" id="1_q8fpv"]
 [ext_resource type="PackedScene" uid="uid://dl2ed4gkybggf" path="res://objects/player.tscn" id="2_elriq"]
 [ext_resource type="Script" uid="uid://dg01pkkc1c5vd" path="res://scripts/weapon.gd" id="3_jkv2x"]
@@ -23,12 +24,13 @@ outline_size = 12
 outline_color = Color(0, 0, 0, 0.470588)
 
 [node name="Main" type="Node3D"]
+script = ExtResource("1_jbj1t")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("1_q8fpv")
 
 [node name="Player" parent="." node_paths=PackedStringArray("crosshair") instance=ExtResource("2_elriq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007442236, 0.5093813, -0.002854824)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000744224, 0.509381, -0.00285482)
 weapons = Array[ExtResource("3_jkv2x")]([ExtResource("4_jbj1t"), ExtResource("5_muem4"), ExtResource("6_dp3eg")])
 crosshair = NodePath("../HUD/Crosshair")
 
@@ -41,7 +43,6 @@ shadow_opacity = 0.75
 script = ExtResource("3_s8mkj")
 
 [node name="Crosshair" type="TextureRect" parent="HUD"]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -64,6 +65,17 @@ offset_bottom = 672.0
 size_flags_horizontal = 0
 size_flags_vertical = 8
 text = "100%"
+label_settings = SubResource("LabelSettings_fpmwk")
+vertical_alignment = 2
+
+[node name="Health2" type="Label" parent="HUD"]
+offset_left = 164.0
+offset_top = 911.0
+offset_right = 195.0
+offset_bottom = 956.0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "+"
 label_settings = SubResource("LabelSettings_fpmwk")
 vertical_alignment = 2
 
@@ -154,6 +166,6 @@ transform = Transform3D(1.12202, 1.39419, -2.40776, 1.53922, 1.85165, 1.78946, 2
 
 [node name="Beaver-Creek" parent="." instance=ExtResource("11_ya4ey")]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1421366, 0, -3.652697)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.14214, 0, -3.6527)
 
 [connection signal="health_updated" from="Player" to="HUD" method="_on_health_updated"]

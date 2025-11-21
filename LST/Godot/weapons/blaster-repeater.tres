@@ -7,10 +7,14 @@
 [resource]
 script = ExtResource("1_l1atd")
 model = ExtResource("2_h64nv")
+position = Vector3(0, 0, 0)
 rotation = Vector3(0, 180, 0)
 muzzle_position = Vector3(0.1, -0.4, 1.5)
+cooldown = 0.1
+max_distance = 10
 damage = 10.0
 spread = 0.5
+shot_count = 1
 knockback = 10
 sound_shoot = "sounds/blaster_repeater.ogg"
 crosshair = ExtResource("1_hoqei")
